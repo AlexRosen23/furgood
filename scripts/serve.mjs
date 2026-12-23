@@ -11,8 +11,11 @@ export function serve(port = 0) {
     let p = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^\/+/, "");
     if (p === "" || p.endsWith("/")) p += "index.html";
     if (p.includes("..")) { res.writeHead(400).end(); return; }
+    // tests only: /models/* comes from FURGOOD_MODEL_DIR (the ONNX files stay outside git)
+    const base = p.startsWith("models/") && process.env.FURGOOD_MODEL_DIR ? process.env.FURGOOD_MODEL_DIR : ROOT;
+    if (base !== ROOT) p = p.slice("models/".length);
     try {
-      const body = await readFile(join(ROOT, p));
+      const body = await readFile(join(base, p));
       res.writeHead(200, { "Content-Type": TYPES[extname(p)] || "application/octet-stream",
         "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "credentialless" });
       res.end(body);

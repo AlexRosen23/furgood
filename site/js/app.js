@@ -18,7 +18,7 @@ async function rankPhotos(items) {
   const status = $("#coach-status"), bar = $("#model-progress"), list = $("#ranked");
   if (items.length < 2) { status.textContent = "Add at least two photos to compare."; return; }
   list.innerHTML = "";
-  status.textContent = "Loading the photo model (about 91 MB the first time, then cached)…";
+  status.textContent = "Loading the photo model (about 60 MB the first time, then cached)…";
   bar.hidden = false;
   try {
     await loadPhotoModel((f) => { bar.firstElementChild.style.width = `${Math.round(f * 100)}%`; });

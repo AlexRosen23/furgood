@@ -8,7 +8,7 @@
 
 export const ORT_VERSION = "1.31.1";
 export const ORT_URL = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/ort.min.mjs`;
-export const DINOV2_URL = "https://huggingface.co/onnx-community/dinov2-base/resolve/main/onnx/model_quantized.onnx";
+export const DINOV2_URL = "https://huggingface.co/onnx-community/dinov2-base/resolve/main/onnx/model_q4.onnx";
 export const SIZE = 224;
 const MEAN = [0.485, 0.456, 0.406];
 const STD = [0.229, 0.224, 0.225];
@@ -92,7 +92,7 @@ export function loadPhotoModel(onProgress = () => {}) {
       const ort = await import(ORT_URL);
       ort.env.wasm.wasmPaths = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/`;
       ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
-      const bytes = await fetchWithProgress(DINOV2_URL, onProgress);
+      const bytes = await fetchWithProgress(globalThis.FURGOOD_MODEL_URL || DINOV2_URL, onProgress); // override: tests
       const session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
       return { ort, session };
     })();
@@ -109,7 +109,7 @@ async function fetchWithProgress(url, onProgress) {
     if (!res.ok) throw new Error(`model download failed: HTTP ${res.status}`);
     if (cache) { try { await cache.put(url, res.clone()); } catch { /* quota: just don't cache */ } }
   }
-  const total = Number(res.headers.get("content-length")) || 91e6;
+  const total = Number(res.headers.get("content-length")) || 60e6;
   const reader = res.body.getReader();
   const chunks = [];
   let got = 0;

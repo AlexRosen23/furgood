@@ -36,7 +36,7 @@
     <input type="file" id="photos" accept="image/*" multiple>
     <span><strong>Choose photos</strong> or drop them here</span>
   </label>
-  <div class="row"><button class="btn small ghost" id="sample-photos" type="button">Use the sample photos</button>
+  <div class="row"><button class="btn small ghost" id="sample-photos" type="button">Try 4 sample cat photos</button>
     <span class="status" id="coach-status" aria-live="polite"></span></div>
   <div class="progress" id="model-progress" hidden><div></div></div>
   <ol class="ranked" id="ranked"></ol>
@@ -91,7 +91,7 @@
       <p><strong>Photo appeal:</strong> DINOv2 image features and a ridge head, trained on the Pawpularity data. On held-out photos it scores RMSE 17.39 against 20.59 for guessing the average.</p>
       <p><strong>Long-stay risk:</strong> LightGBM on the listing fields plus the lead photo's appeal score. It was validated on rescuers it never saw in training.</p>
       <p>Both are trained in a public Kaggle notebook. <a id="nb-link" href="#">Read the notebook</a>.</p></div>
-    <div><h3>Privacy</h3><p>The image model runs here, in your browser. Photos and listings are never uploaded. The model file is about 91 MB, downloaded once and then cached.</p></div>
+    <div><h3>Privacy</h3><p>The image model runs here, in your browser. Photos and listings are never uploaded. The model file is about 60 MB, downloaded once and then cached.</p></div>
     <div><h3>Cost</h3><p>Static hosting plus in-browser inference costs <strong>$0 per 1,000 users</strong> on free tiers. That is an estimate, explained in the write-up. Every simulated ringgit sponsored would go to care.</p></div>
   </div>
 </section>

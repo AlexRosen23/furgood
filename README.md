@@ -27,7 +27,19 @@ rule B4 keeps it within the team.
 - `npm test`: checks the in-browser maths against the Python exports (tree walk, photo head, token pooling).
 - `npm run smoke`: headless page smoke test on a local server.
 - `node scripts/serve.mjs 8787`: local preview.
+- `node scripts/parity.mjs <dir>/model_q4.onnx <ref.json>`: browser parity check (see `docs/PARITY.md`).
 - `python3 scripts/deploy.py`: builds the Cloudflare static-assets output and deploys it with the `cf` CLI.
+
+## Checks
+- **In-browser maths** (`npm test`): the JavaScript tree walk reproduces LightGBM's own probabilities to within 1e-6,
+  including profiles without a photo. The photo head matches the Python reference.
+- **Browser parity** (`docs/PARITY.md`): the page's own code, run in headless Chromium on the 4-bit DINOv2 file,
+  ranks 12 photos the same way as the notebook's pipeline (Spearman 0.986, max difference 3.8 points). The 8-bit
+  file fails that check and is not used.
+
+## Photos
+The demo photos are CC0 or public domain from Wikimedia Commons; see `CREDITS.md`. The pets' names and stories are
+fictional.
 
 ## Licence
 Apache-2.0, see `LICENSE`. The DINOv2 weights (Meta, Apache-2.0) are loaded from `onnx-community/dinov2-base` on

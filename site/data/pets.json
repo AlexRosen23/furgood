@@ -23,7 +23,8 @@
    "pure_breed": 0,
    "rescuer_listings": 4,
    "photo_appeal": null
-  }
+  },
+  "photo": "img/pets/kopi.jpg"
  },
  {
   "id": "oyen",
@@ -49,18 +50,19 @@
    "pure_breed": 0,
    "rescuer_listings": 30,
    "photo_appeal": null
-  }
+  },
+  "photo": "img/pets/oyen.jpg"
  },
  {
   "id": "bobo",
   "name": "Bobo",
-  "blurb": "Big, gentle mixed-breed dog. Shy with new people.",
+  "blurb": "Long-haired mixed-breed dog. Shy with new people.",
   "fields": {
    "dog": 1,
    "age_months": 60,
    "male": 1,
    "maturity_size": 3,
-   "fur_length": 1,
+   "fur_length": 3,
    "vaccinated": 2,
    "dewormed": 2,
    "sterilized": 2,
@@ -75,12 +77,13 @@
    "pure_breed": 0,
    "rescuer_listings": 4,
    "photo_appeal": null
-  }
+  },
+  "photo": "img/pets/bobo.jpg"
  },
  {
   "id": "sira",
   "name": "Sira",
-  "blurb": "Black cat, 2 years, recovering from a leg injury.",
+  "blurb": "Tabby cat, 2 years, recovering from a leg injury.",
   "fields": {
    "dog": 0,
    "age_months": 24,
@@ -101,7 +104,8 @@
    "pure_breed": 0,
    "rescuer_listings": 4,
    "photo_appeal": null
-  }
+  },
+  "photo": "img/pets/sira.jpg"
  },
  {
   "id": "tiger",
@@ -127,15 +131,16 @@
    "pure_breed": 0,
    "rescuer_listings": 2,
    "photo_appeal": null
-  }
+  },
+  "photo": "img/pets/tiger.jpg"
  },
  {
   "id": "lucky",
   "name": "Lucky",
-  "blurb": "Puppy, 4 months, friendly with children.",
+  "blurb": "Bulldog, 2 years, friendly with children.",
   "fields": {
    "dog": 1,
-   "age_months": 4,
+   "age_months": 24,
    "male": 1,
    "maturity_size": 2,
    "fur_length": 1,
@@ -149,11 +154,12 @@
    "videos": 0,
    "desc_words": 90,
    "has_name": 1,
-   "mixed_breed": 1,
-   "pure_breed": 0,
+   "mixed_breed": 0,
+   "pure_breed": 1,
    "rescuer_listings": 4,
    "photo_appeal": null
-  }
+  },
+  "photo": "img/pets/lucky.jpg"
  },
  {
   "id": "comel",
@@ -179,7 +185,8 @@
    "pure_breed": 0,
    "rescuer_listings": 4,
    "photo_appeal": null
-  }
+  },
+  "photo": "img/pets/comel.jpg"
  },
  {
   "id": "mochi",
@@ -205,6 +212,7 @@
    "pure_breed": 1,
    "rescuer_listings": 4,
    "photo_appeal": null
-  }
+  },
+  "photo": "img/pets/mochi.jpg"
  }
 ]

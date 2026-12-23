@@ -1,4 +1,9 @@
 {
  "notebook": "https://www.kaggle.com/code/alexrosen23/furgood-photo-appeal-and-long-stay-risk",
- "samples": []
+ "samples": [
+  "img/samples/cat-1.jpg",
+  "img/samples/cat-2.jpg",
+  "img/samples/cat-3.jpg",
+  "img/samples/cat-4.jpg"
+ ]
 }
