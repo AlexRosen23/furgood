@@ -27,6 +27,7 @@ rule B4 keeps it within the team.
 - `npm test`: checks the in-browser maths against the Python exports (tree walk, photo head, token pooling).
 - `npm run smoke`: headless page smoke test on a local server.
 - `node scripts/serve.mjs 8787`: local preview.
+- `node scripts/live-check.mjs <url>`: checks a deployed copy end to end (model download under the real headers).
 - `node scripts/parity.mjs <dir>/model_q4.onnx <ref.json>`: browser parity check (see `docs/PARITY.md`).
 - `python3 scripts/deploy.py`: builds the Cloudflare static-assets output and deploys it with the `cf` CLI.
 

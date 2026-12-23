@@ -105,7 +105,8 @@ async function fetchWithProgress(url, onProgress) {
   const cache = "caches" in self ? await caches.open("furgood-models-v1") : null;
   let res = cache ? await cache.match(url) : undefined;
   if (!res) {
-    res = await fetch(url, { mode: "cors" });
+    // no Referer: Hugging Face answers 404 (with no CORS header) to requests referred from *.workers.dev pages
+    res = await fetch(url, { mode: "cors", referrerPolicy: "no-referrer" });
     if (!res.ok) throw new Error(`model download failed: HTTP ${res.status}`);
     if (cache) { try { await cache.put(url, res.clone()); } catch { /* quota: just don't cache */ } }
   }
