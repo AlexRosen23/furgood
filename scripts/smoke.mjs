@@ -17,7 +17,10 @@ await page.locator("#cards .card button").first().click();
 const totals = await page.textContent("#totals");
 await page.fill('input[name="photos"]', "8");
 const pct2 = await page.textContent("#risk .pct");
+// the monthly cap: 5 weeks on one pet stops at RM 240 and the buttons go away
+for (let i = 0; i < 5; i++) { const b = page.locator("#cards .card").first().locator("button").nth(1); if (await b.count()) await b.click(); }
+const capped = await page.locator("#cards .card", { hasText: "Fully sponsored" }).count();
 if (process.argv[2]) await page.screenshot({ path: process.argv[2], fullPage: true });
 await browser.close(); srv.close();
-console.log(JSON.stringify({ pct, pct2, cards, totals, errors }));
-if (errors.length || cards < 8 || !/RM 8/.test(totals)) process.exit(1);
+console.log(JSON.stringify({ pct, pct2, cards, totals, capped, errors }));
+if (errors.length || cards < 8 || !/RM 8/.test(totals) || capped < 1) process.exit(1);
