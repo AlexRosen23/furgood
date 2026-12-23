@@ -55,7 +55,7 @@ validation. Class cut-offs come from the training folds' class shares, never the
 | LightGBM: profile | 0.384 | 0.761 | 0.577 |
 | LightGBM: + description (TF-IDF → SVD) | 0.378 | 0.764 | 0.585 |
 | **LightGBM: + photo (DINOv2 PCA + transferred appeal score)** | **0.432 ± 0.018** | **0.796** | **0.632** |
-| deployable: form fields + appeal score | FORM_QWK | FORM_AUC | FORM_P20 |
+| deployable: 19 form fields + appeal score (what the site runs) | – | 0.789 | 0.618 |
 
 The photo adds the most signal: QWK rises from 0.384 to 0.432, and the top-20% risk group is 63% long-stayers
 against a base rate of 28%. The appeal model transfers between the two datasets: a head trained on Pawpularity
@@ -64,7 +64,7 @@ waiting at 100 days" (0.56) and lowest for same-day adoptions (0.09, only 2.7% o
 than dogs (QWK 0.415 against 0.433), and profiles without photos are much harder (0.21). That gap is one more reason
 to push rescuers to add photos.
 
-The **deployable model** is the one the site runs. It uses only what a rescuer types into a form, plus the lead
+The **deployable model** is the one the site runs, and it keeps almost all the signal (AUC 0.789 against 0.796). It uses only what a rescuer types into a form, plus the lead
 photo's appeal score, and it is cross-validated on the same rescuer-grouped folds. It is exported as JSON trees,
 and a test checks that the JavaScript tree walk reproduces LightGBM's probabilities to within 1e-6.
 
@@ -78,7 +78,29 @@ and a test checks that the JavaScript tree walk reproduces LightGBM's probabilit
   page. A real payment provider would replace the simulated button, and that is the only server-side piece needed.
 
 ## Operating cost and margin (estimate)
-COST_SECTION
+All figures are **estimates**. Hosting costs are from the free plans as of December 2026. Sponsor behaviour
+is an assumption, because neither dataset records donations.
+
+| cost per 1,000 users | amount | why |
+|---|---|---|
+| hosting the site (1.7 MB per visit) | $0 | Cloudflare Workers static assets: asset requests are free and unlimited |
+| photo model (60 MB, once per device, then cached) | $0 to the shelter | served by Hugging Face's CDN; about 60 GB per 1,000 first visits |
+| inference | $0 | runs on the visitor's device: 1.4 s per photo on a laptop (measured), slower on phones |
+| servers, database, API keys | $0 | none; the demo keeps sponsorships in the browser |
+| **total operating cost** | **$0** | |
+
+A live deployment adds one variable cost: card processing on each real gift. For the estimate below that is
+assumed at 3% + RM 1 per sponsorship. Funds raised per 1,000 visitors, with an average gift of RM 40 (five days of
+care at RM 8 a day):
+
+| share of visitors who sponsor | raised | processing (est.) | to care | days of care |
+|---|---|---|---|---|
+| 0.5% | RM 200 | RM 11 | RM 189 | 24 |
+| 2% | RM 800 | RM 44 | RM 756 | 94 |
+| 5% | RM 2,000 | RM 110 | RM 1,890 | 236 |
+
+Because operating cost is zero, the margin is set by the processor alone: about **94.5% of every ringgit reaches
+care** at the 2% case. Costs do not grow with users, because each visitor brings their own compute.
 
 ## Limits
 - Pawpularity is a noisy page-view score from 2021, and the adoption data covers 2018–2019 Malaysian listings.

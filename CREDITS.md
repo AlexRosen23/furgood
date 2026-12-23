@@ -1,7 +1,7 @@
 # Photo credits
 
 Every photo in `site/img/` comes from Wikimedia Commons and is marked CC0 or public domain there.
-The files are resized copies (1024 px wide). The pet names and stories in the demo are fictional.
+The files are resized copies (at most 720 px). The pet names and stories in the demo are fictional.
 
 | file | source | author | licence |
 |---|---|---|---|

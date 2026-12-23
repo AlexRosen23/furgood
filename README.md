@@ -18,7 +18,7 @@ $0 on Cloudflare's free tier.
 Not affiliated with or endorsed by PetFinder.my.
 
 ## Where the models come from
-The Kaggle notebook *FurGood photo appeal and long-stay risk* trains and validates both models. Its code
+The Kaggle notebook *FurGood photo appeal and long-stay risk* (version 3) trains and validates both models. Its code
 (`furgood.py`) lives in Kaggle Scout's `starters/petfinder`. It exports `photo_appeal_head.json` and
 `long_stay_form_model.json`, which this site loads from `site/data/`. The hackathon's data is not in this repo:
 rule B4 keeps it within the team.
@@ -34,7 +34,7 @@ rule B4 keeps it within the team.
 - **In-browser maths** (`npm test`): the JavaScript tree walk reproduces LightGBM's own probabilities to within 1e-6,
   including profiles without a photo. The photo head matches the Python reference.
 - **Browser parity** (`docs/PARITY.md`): the page's own code, run in headless Chromium on the 4-bit DINOv2 file,
-  ranks 12 photos the same way as the notebook's pipeline (Spearman 0.986, max difference 3.8 points). The 8-bit
+  ranks 12 photos the same way as the notebook's pipeline (Spearman 0.993, max difference 2.9 points on the final photos). The 8-bit
   file fails that check and is not used.
 
 ## Photos
