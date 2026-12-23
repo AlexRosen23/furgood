@@ -22,7 +22,7 @@
    "mixed_breed": 1,
    "pure_breed": 0,
    "rescuer_listings": 4,
-   "photo_appeal": null
+   "photo_appeal": 35.23
   },
   "photo": "img/pets/kopi.jpg"
  },
@@ -49,7 +49,7 @@
    "mixed_breed": 1,
    "pure_breed": 0,
    "rescuer_listings": 30,
-   "photo_appeal": null
+   "photo_appeal": 52.34
   },
   "photo": "img/pets/oyen.jpg"
  },
@@ -76,7 +76,7 @@
    "mixed_breed": 1,
    "pure_breed": 0,
    "rescuer_listings": 4,
-   "photo_appeal": null
+   "photo_appeal": 58.8
   },
   "photo": "img/pets/bobo.jpg"
  },
@@ -103,7 +103,7 @@
    "mixed_breed": 1,
    "pure_breed": 0,
    "rescuer_listings": 4,
-   "photo_appeal": null
+   "photo_appeal": 29.25
   },
   "photo": "img/pets/sira.jpg"
  },
@@ -130,7 +130,7 @@
    "mixed_breed": 1,
    "pure_breed": 0,
    "rescuer_listings": 2,
-   "photo_appeal": null
+   "photo_appeal": 30.19
   },
   "photo": "img/pets/tiger.jpg"
  },
@@ -157,7 +157,7 @@
    "mixed_breed": 0,
    "pure_breed": 1,
    "rescuer_listings": 4,
-   "photo_appeal": null
+   "photo_appeal": 59.71
   },
   "photo": "img/pets/lucky.jpg"
  },
@@ -184,7 +184,7 @@
    "mixed_breed": 1,
    "pure_breed": 0,
    "rescuer_listings": 4,
-   "photo_appeal": null
+   "photo_appeal": 24.22
   },
   "photo": "img/pets/comel.jpg"
  },
@@ -211,7 +211,7 @@
    "mixed_breed": 0,
    "pure_breed": 1,
    "rescuer_listings": 4,
-   "photo_appeal": null
+   "photo_appeal": 45.23
   },
   "photo": "img/pets/mochi.jpg"
  }
