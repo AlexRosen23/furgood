@@ -136,16 +136,19 @@ function renderQueue() {
       <span class="tag ${b.high ? "" : "low"}">${Math.round(pet.p * 100)}% likely to wait 100+ days${b.high ? " · priority" : ""}</span>
       <span class="desc"></span>
       <span>RM ${got} of RM ${goal} this month (simulated)</span><div class="sp"><i style="width:${Math.min(100, (100 * got) / goal)}%"></i></div>
-      <div class="btns"><button class="btn small" data-amt="${CARE_PER_DAY}">Sponsor a day · RM ${CARE_PER_DAY}</button>
-      <button class="btn small ghost" data-amt="${CARE_PER_DAY * 7}">A week · RM ${CARE_PER_DAY * 7}</button></div></div>`;
+      <div class="btns">${got >= goal ? '<span class="tag low">Fully sponsored this month: gifts go to the next pet</span>' :
+      `<button class="btn small" data-amt="${CARE_PER_DAY}">Sponsor a day · RM ${CARE_PER_DAY}</button>
+      <button class="btn small ghost" data-amt="${CARE_PER_DAY * 7}">A week · RM ${CARE_PER_DAY * 7}</button>`}</div></div>`;
     c.querySelector("img").src = pet.photo || "img/pet-placeholder.svg";
     c.querySelector("h3").textContent = pet.name;
     c.querySelector(".desc").textContent = pet.blurb || "";
     c.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => {
       const st = state();
-      st.sponsored[pet.id] = (st.sponsored[pet.id] || 0) + Number(btn.dataset.amt);
+      const amt = Math.min(Number(btn.dataset.amt), goal - (st.sponsored[pet.id] || 0)); // a pet's monthly goal caps it
+      if (amt <= 0) return renderQueue();
+      st.sponsored[pet.id] = (st.sponsored[pet.id] || 0) + amt;
       save(st);
-      toast(`Simulated: RM ${btn.dataset.amt} toward ${pet.name}'s care. No payment was taken.`);
+      toast(`Simulated: RM ${amt} toward ${pet.name}'s care. No payment was taken.`);
       renderQueue();
     }));
     cards.append(c);

@@ -52,8 +52,12 @@ await scene("form", async () => { await smooth("#list"); await sleep(1500);
   await page.fill('input[name="name"]', ""); await page.type('input[name="name"]', "Biscuit", { delay: 90 });
   await page.selectOption('select[name="dog"]', "1"); await sleep(400); await page.fill('input[name="age_months"]', "60"); await sleep(400);
   await scrollBy(300); });
-await scene("helps", async () => { await page.fill('input[name="photos"]', "1"); await page.dispatchEvent('input[name="photos"]', "input");
-  await sleep(900); await page.selectOption('select[name="vaccinated"]', "2"); await sleep(700);
+await scene("helps", async () => {
+  await page.evaluate(() => document.querySelector("#risk").scrollIntoView({ behavior: "smooth", block: "center" })); await sleep(1400);
+  await page.fill('textarea[name="description"]', "Biscuit is a calm five-year-old who walks well on a lead, waits politely for food and loves a slow evening " +
+    "stroll. He was found near a market in Petaling Jaya and has lived with a foster family and two cats for three months without trouble. " +
+    "He is house-trained, vaccinated and dewormed, sleeps through the night and greets visitors with a wagging tail. He would suit a quiet " +
+    "home with a garden, and his foster family can tell you all about his habits."); await sleep(600);
   await page.evaluate(() => document.querySelector("#risk").scrollIntoView({ behavior: "smooth", block: "center" })); });
 await scene("queue", async () => { await page.click("#add-to-queue"); await sleep(600); await smooth("#queue"); });
 await scene("sponsor", async () => { const b = page.locator("#cards .card").first().locator("button");

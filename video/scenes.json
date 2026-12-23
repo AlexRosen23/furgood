@@ -1,13 +1,57 @@
 [
- {"id":"title","say":"FurGood helps pet rescues raise money where it matters most. It ranks a pet's photos, and it finds the pets most likely to wait a hundred days or more.","cap":"FurGood ranks a pet's photos and finds the pets most likely to wait 100+ days."},
- {"id":"hero","say":"Everything runs in the browser. Photos never leave the device, and the site costs nothing to host.","cap":"Everything runs in the browser: photos never leave the device, and hosting is free."},
- {"id":"coach","say":"The photo coach takes a few photos of one pet. A DINO v2 model, trained on nine thousand nine hundred rated photos, ranks them and marks the one that should lead the page.","cap":"Photo coach: DINOv2, trained on 9,912 rated photos, ranks them and picks the lead photo."},
- {"id":"ranked","say":"It ranks rather than scores. When two photos differ clearly, it picks the better one about three times in four.","cap":"It ranks rather than scores: 73.5% pairwise accuracy on held-out photos."},
- {"id":"form","say":"Next, the listing form. FurGood estimates the chance this pet is still waiting after a hundred days, with a model checked on rescuers it never saw in training.","cap":"Listing form: the chance this pet is still waiting after 100 days (validated on unseen rescuers)."},
- {"id":"helps","say":"One photo, no vaccination, and the risk climbs. FurGood lists the changes that would lower it most.","cap":"Fewer photos, no vaccination: the risk climbs, and FurGood shows what would lower it."},
- {"id":"queue","say":"Pets at the highest risk go to the top of the sponsorship queue.","cap":"Highest-risk pets go to the top of the sponsorship queue."},
- {"id":"sponsor","say":"Supporters cover days of care. In this demo, every payment is simulated, and the pets are fictional.","cap":"Supporters cover days of care. Demo: payments are simulated, pets are fictional."},
- {"id":"cost","say":"Operating cost is zero dollars per thousand users. Visitors bring their own compute, so almost every ringgit raised goes to care.","cap":"Estimated operating cost: $0 per 1,000 users. Nearly every ringgit goes to care."},
- {"id":"numbers","say":"In the public notebook, the photo model cuts error from twenty point six to seventeen point four. Adding the photo lifts long stay detection to an A U C of zero point eight.","cap":"Notebook: photo RMSE 17.39 vs 20.59 baseline; long-stay AUC 0.80 with the photo."},
- {"id":"end","say":"FurGood. Open source under Apache two point oh. Not affiliated with PetFinder dot my.","cap":"FurGood · Apache-2.0 · not affiliated with PetFinder.my"}
+ {
+  "id": "title",
+  "say": "FurGood helps pet rescues raise money where it matters most. It ranks a pet's photos, and it finds the pets most likely to wait a hundred days or more.",
+  "cap": "FurGood ranks a pet's photos and finds the pets most likely to wait 100+ days."
+ },
+ {
+  "id": "hero",
+  "say": "Everything runs in the browser. Photos never leave the device, and the site costs nothing to host.",
+  "cap": "Everything runs in the browser: photos never leave the device, and hosting is free."
+ },
+ {
+  "id": "coach",
+  "say": "The photo coach takes a few photos of one pet. A DINO v2 model, trained on nine thousand nine hundred rated photos, ranks them and marks the one that should lead the page.",
+  "cap": "Photo coach: DINOv2, trained on 9,912 rated photos, ranks them and picks the lead photo."
+ },
+ {
+  "id": "ranked",
+  "say": "It ranks rather than scores. When two photos differ clearly, it picks the better one about three times in four.",
+  "cap": "It ranks rather than scores: 73.5% pairwise accuracy on held-out photos."
+ },
+ {
+  "id": "form",
+  "say": "Next, the listing form. FurGood estimates the chance this pet is still waiting after a hundred days, with a model checked on rescuers it never saw in training.",
+  "cap": "Listing form: the chance this pet is still waiting after 100 days (validated on unseen rescuers)."
+ },
+ {
+  "id": "helps",
+  "say": "A fuller description lowers the risk by about ten points. FurGood lists the changes that would lower it most.",
+  "cap": "A fuller description lowers the risk; FurGood lists what would lower it most."
+ },
+ {
+  "id": "queue",
+  "say": "Pets at the highest risk go to the top of the sponsorship queue.",
+  "cap": "Highest-risk pets go to the top of the sponsorship queue."
+ },
+ {
+  "id": "sponsor",
+  "say": "Supporters cover days of care. In this demo, every payment is simulated, and the pets are fictional.",
+  "cap": "Supporters cover days of care. Demo: payments are simulated, pets are fictional."
+ },
+ {
+  "id": "cost",
+  "say": "Operating cost is zero dollars per thousand users. Visitors bring their own compute, so almost every ringgit raised goes to care.",
+  "cap": "Estimated operating cost: $0 per 1,000 users. Nearly every ringgit goes to care."
+ },
+ {
+  "id": "numbers",
+  "say": "In the public notebook, the photo model cuts error from twenty point six to seventeen point four. Adding the photo lifts long stay detection to an A U C of zero point eight.",
+  "cap": "Notebook: photo RMSE 17.39 vs 20.59 baseline; long-stay AUC 0.80 with the photo."
+ },
+ {
+  "id": "end",
+  "say": "FurGood. Open source under Apache two point oh. Not affiliated with PetFinder dot my.",
+  "cap": "FurGood \u00b7 Apache-2.0 \u00b7 not affiliated with PetFinder.my"
+ }
 ]
