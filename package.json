@@ -1,0 +1,16 @@
+{
+  "name": "furgood",
+  "private": true,
+  "version": "0.1.0",
+  "description": "FurGood: in-browser photo coach and sponsor-a-wait queue for pet rescues (PetFinder.my AI Fur Good hackathon demo)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "deploy": "python3 scripts/deploy.py"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FurGood: lead with the right photo, sponsor the pets who wait longest</title>
+<meta name="description" content="FurGood ranks a pet's photos and finds the pets likely to wait 100+ days, so sponsorship goes where it costs most. A demo built for the PetFinder.my AI Fur Good hackathon on Kaggle.">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="sim-banner" role="note">Demo: payments are simulated and no money moves. The demo pets are fictional.</div>
+<header class="top">
+  <a class="brand" href="#"><img src="img/favicon.svg" alt="" width="28" height="28"> FurGood</a>
+  <nav>
+    <a href="#coach">Photo coach</a>
+    <a href="#list">List a pet</a>
+    <a href="#queue">Sponsor a wait</a>
+    <a href="#how">How it works</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Every pet's page should lead with its best photo, and the pets who wait longest should get sponsors first.</h1>
+  <p>FurGood is a fundraising tool for shelters and rescuers. It runs two models trained on 9,912 rated pet photos
+    and 14,993 adoption listings, entirely in your browser: <strong>your photos never leave this device</strong>.</p>
+  <div class="hero-cta"><a class="btn" href="#coach">Try the photo coach</a><a class="btn ghost" href="#queue">See the sponsorship queue</a></div>
+</section>
+
+<section id="coach" class="panel">
+  <h2>1. Photo coach</h2>
+  <p class="lede">Add two to eight photos of one pet. FurGood ranks them by how likely each is to get noticed and
+    tells you which one should lead the page.</p>
+  <label class="drop" id="drop">
+    <input type="file" id="photos" accept="image/*" multiple>
+    <span><strong>Choose photos</strong> or drop them here</span>
+  </label>
+  <div class="row"><button class="btn small ghost" id="sample-photos" type="button">Use the sample photos</button>
+    <span class="status" id="coach-status" aria-live="polite"></span></div>
+  <div class="progress" id="model-progress" hidden><div></div></div>
+  <ol class="ranked" id="ranked"></ol>
+  <p class="fine">The ranking comes from a model with 0.735 pairwise accuracy: when two photos' real scores differ by
+    10 or more points, it picks the better one about 3 times in 4. It ranks photos; it does not promise views.</p>
+</section>
+
+<section id="list" class="panel">
+  <h2>2. List a pet: how long will they wait?</h2>
+  <p class="lede">The same profile fields a listing asks for. FurGood estimates the chance this pet is still waiting
+    after 100 days and shows what would lower it.</p>
+  <form id="pet-form" class="grid">
+    <label>Name <input name="name" value="Mochi"></label>
+    <label>Type <select name="dog"><option value="0">Cat</option><option value="1">Dog</option></select></label>
+    <label>Age (months) <input name="age_months" type="number" min="0" max="255" value="36"></label>
+    <label>Sex <select name="male"><option value="1">Male</option><option value="0">Female / group</option></select></label>
+    <label>Size when grown <select name="maturity_size"><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></label>
+    <label>Fur <select name="fur_length"><option value="1">Short</option><option value="2">Medium</option><option value="3">Long</option></select></label>
+    <label>Vaccinated <select name="vaccinated"><option value="1">Yes</option><option value="2">No</option><option value="3">Not sure</option></select></label>
+    <label>Dewormed <select name="dewormed"><option value="1">Yes</option><option value="2">No</option><option value="3">Not sure</option></select></label>
+    <label>Sterilised <select name="sterilized"><option value="1">Yes</option><option value="2" selected>No</option><option value="3">Not sure</option></select></label>
+    <label>Health <select name="health"><option value="1">Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select></label>
+    <label>Pets in this listing <input name="quantity" type="number" min="1" max="20" value="1"></label>
+    <label>Adoption fee (RM) <input name="fee" type="number" min="0" max="3000" value="0"></label>
+    <label>Photos <input name="photos" type="number" min="0" max="30" value="2"></label>
+    <label>Videos <input name="videos" type="number" min="0" max="8" value="0"></label>
+    <label>Breed <select name="breed"><option value="mixed">Mixed breed</option><option value="pure">Pure breed</option><option value="domestic">Domestic (short/medium/long hair)</option></select></label>
+    <label>Pets you list in total <input name="rescuer_listings" type="number" min="1" max="500" value="3"></label>
+    <label class="wide">Description <textarea name="description" rows="3">Friendly, a little shy at first. Loves sunny windows.</textarea></label>
+  </form>
+  <div class="risk" id="risk" aria-live="polite"></div>
+  <ul class="what-helps" id="what-helps"></ul>
+  <p class="fine">Estimates come from a gradient-boosting model checked on rescuers it never saw in training
+    (AUC <span data-model="auc">0.79</span>). They are correlations in 2018-2019 Malaysian listings, not promises: use
+    them to decide where sponsorship goes first.</p>
+  <button class="btn" id="add-to-queue" type="button">Add to the sponsorship queue</button>
+</section>
+
+<section id="queue" class="panel">
+  <h2>3. Sponsor a wait</h2>
+  <p class="lede">Pets most likely to wait 100+ days cost a shelter the most to care for. The queue puts them first and
+    lets supporters cover days of care. <strong>Sponsorships here are simulated.</strong></p>
+  <div class="totals" id="totals"></div>
+  <div class="cards" id="cards"></div>
+  <button class="btn small ghost" id="reset" type="button">Reset the demo</button>
+</section>
+
+<section id="how" class="panel">
+  <h2>How it works, and what it costs</h2>
+  <div class="cols">
+    <div><h3>The models</h3>
+      <p><strong>Photo appeal:</strong> DINOv2 image features and a ridge head, trained on the Pawpularity data. On held-out photos it scores RMSE 17.39 against 20.59 for guessing the average.</p>
+      <p><strong>Long-stay risk:</strong> LightGBM on the listing fields plus the lead photo's appeal score. It was validated on rescuers it never saw in training.</p>
+      <p>Both are trained in a public Kaggle notebook. <a id="nb-link" href="#">Read the notebook</a>.</p></div>
+    <div><h3>Privacy</h3><p>The image model runs here, in your browser. Photos and listings are never uploaded. The model file is about 91 MB, downloaded once and then cached.</p></div>
+    <div><h3>Cost</h3><p>Static hosting plus in-browser inference costs <strong>$0 per 1,000 users</strong> on free tiers. That is an estimate, explained in the write-up. Every simulated ringgit sponsored would go to care.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>FurGood is a demo built for the <em>PetFinder.my - AI Fur Good</em> hackathon on Kaggle. It is not affiliated with
+    or endorsed by PetFinder.my. Demo pets, sponsors and payments are simulated. Code under the Apache-2.0 licence.</p>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
