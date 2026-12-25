@@ -14,8 +14,11 @@ function toast(msg) {
 }
 
 // ------------------------------------------------------------------ 1. photo coach
+let ranking = 0; // the newest ranking wins: an older one still running stops instead of adding its photos to the list
 async function rankPhotos(items) {
+  const run = ++ranking, stale = () => run !== ranking;
   const status = $("#coach-status"), bar = $("#model-progress"), list = $("#ranked");
+  bar.hidden = true;
   if (items.length < 2) { status.textContent = "Add at least two photos to compare."; return; }
   list.innerHTML = "";
   status.textContent = "Loading the photo model (about 60 MB the first time, then cached)…";
@@ -23,18 +26,30 @@ async function rankPhotos(items) {
   try {
     await loadPhotoModel((f) => { bar.firstElementChild.style.width = `${Math.round(f * 100)}%`; });
   } catch (e) {
+    if (stale()) return;
     status.textContent = `The photo model could not load (${e.message}). Check the connection and try again.`;
     bar.hidden = true;
     return;
   }
+  if (stale()) return;
   bar.hidden = true;
-  const scored = [];
+  const scored = [], unreadable = [];
   for (let i = 0; i < items.length; i++) {
     status.textContent = `Looking at photo ${i + 1} of ${items.length}…`;
-    const bmp = await createImageBitmap(items[i].blob);
-    const emb = await embedImage(bmp);
-    scored.push({ ...items[i], score: scoreHead(head, headInput(head, emb)) });
+    let bmp;
+    try { bmp = await createImageBitmap(items[i].blob); } catch { unreadable.push(items[i].name); continue; } // e.g. HEIC in Chrome
+    if (stale()) return;
+    try {
+      scored.push({ ...items[i], score: scoreHead(head, headInput(head, await embedImage(bmp))) });
+    } catch (e) {
+      if (!stale()) status.textContent = `The photo model stopped working (${e.message}). Reload the page and try again.`;
+      return;
+    }
+    if (stale()) return;
   }
+  if (stale()) return;
+  const skipped = unreadable.length ? ` This browser could not open ${unreadable.join(", ")}: save as JPEG or PNG and add again.` : "";
+  if (scored.length < 2) { status.textContent = `Add at least two photos to compare.${skipped}`; return; }
   scored.sort((a, b) => b.score - a.score);
   const lo = scored.at(-1).score, hi = scored[0].score;
   scored.forEach((s, i) => {
@@ -47,7 +62,7 @@ async function rankPhotos(items) {
     list.append(li);
   });
   leadAppeal = scored[0].score;
-  status.textContent = `Ranked ${scored.length} photos. The lead photo's appeal now feeds the long-stay estimate below.`;
+  status.textContent = `Ranked ${scored.length} photos. The lead photo's appeal now feeds the long-stay estimate below.${skipped}`;
   updateRisk();
 }
 
@@ -168,19 +183,21 @@ async function main() {
   ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, () => drop.classList.remove("over")));
   drop.addEventListener("drop", (e) => { e.preventDefault(); rankPhotos(filesToItems(e.dataTransfer.files)); });
   $("#sample-photos").addEventListener("click", async () => {
-    const items = await Promise.all((config.samples || []).map(async (u) => {
-      const blob = await (await fetch(u)).blob();
-      return { blob, url: u, name: u };
-    }));
-    rankPhotos(items);
+    try {
+      rankPhotos(await Promise.all((config.samples || []).map(async (u) => {
+        const res = await fetch(u);
+        if (!res.ok) throw new Error(u);
+        return { blob: await res.blob(), url: u, name: u };
+      })));
+    } catch { $("#coach-status").textContent = "The sample photos could not load. Check the connection and try again."; }
   });
 
   $("#pet-form").addEventListener("input", updateRisk);
   $("#add-to-queue").addEventListener("click", () => {
     const f = fieldsFrom($("#pet-form"));
     const st = state();
-    const lead = $("#ranked li.lead img");
-    st.added.push({ id: `you-${Date.now()}`, name: f._name, photo: lead && lead.src.startsWith("img/") ? lead.src : null,
+    const lead = $("#ranked li.lead img")?.getAttribute("src"); // .src would be the full URL, never "img/…"
+    st.added.push({ id: `you-${Date.now()}`, name: f._name, photo: lead?.startsWith("img/") ? lead : null,
       blurb: "Added by you in this demo", fields: f });
     save(st);
     renderQueue();
